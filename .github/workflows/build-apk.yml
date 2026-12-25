@@ -33,7 +33,7 @@ jobs:
           P
       - name: signing key
         run: |
-          printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/keystore.jks
+          printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/android/keystore.jks
           cat > app/android/key.properties <<P
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
           keyPassword=${{ secrets.KEYSTORE_PASSWORD }}
