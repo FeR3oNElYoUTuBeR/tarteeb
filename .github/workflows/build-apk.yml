@@ -1,0 +1,53 @@
+name: build-apk
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: runner-friendly gradle settings
+        working-directory: app
+        run: |
+          cat > android/gradle.properties <<'P'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g
+          org.gradle.daemon=false
+          org.gradle.parallel=true
+          org.gradle.workers.max=4
+          android.useAndroidX=true
+          android.newDsl=false
+          android.builtInKotlin=false
+          P
+      - name: deps
+        working-directory: app
+        run: flutter pub get
+      - name: build
+        working-directory: app
+        run: flutter build apk --release
+      - name: package
+        run: cp app/build/app/outputs/flutter-apk/app-release.apk tarteeb-1.0.0.apk
+      - name: release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: لعبة الترتيب 1.0.0
+          body: نسخة أندرويد الأولى من لعبة الترتيب.
+          files: tarteeb-1.0.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarteeb-apk
+          path: tarteeb-1.0.0.apk
+          retention-days: 14

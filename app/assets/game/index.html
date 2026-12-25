@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fd8f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>لعبة الترتيب</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="decor" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="hill h1"></div>
+    <div class="hill h2"></div>
+  </div>
+
+  <header class="hud">
+    <div class="pill">
+      <span class="pill-label">المستوى</span>
+      <b id="levelNum">1</b>
+    </div>
+    <div class="pill gold">
+      <span class="pill-label">النقط</span>
+      <b id="scoreNum">0</b>
+    </div>
+    <button class="icon-btn" id="btnSound" type="button" aria-label="الصوت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+        <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+        <path class="slash" d="M3 3l18 18"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="board" id="board"></main>
+
+  <div class="progress-wrap">
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">—</div>
+  </div>
+
+  <div class="tray-wrap">
+    <div class="tray" id="tray"></div>
+  </div>
+
+  <div class="fly-layer" id="flyLayer"></div>
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
