@@ -1,7 +1,18 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// مفتاح التوقيع الثابت: بيتقرأ من app/android/key.properties (بيتكتب وقت البناء من أسرار GitHub)
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasReleaseKey = keystorePropertiesFile.exists()
+if (hasReleaseKey) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -29,10 +40,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // توقيع بـdebug keys عشان التحميل المباشر يشتغل (مش للنشر على Play)
-            signingConfig = signingConfigs.getByName("debug")
+            // بالمفتاح الثابت لو موجود، وإلا debug (يبقى البناء المحلي شغال)
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
             // R8 بيحتاج رام أكتر من المتاح في بيئة البناء دي — بنقفله ونسيب الكود زي ما هو
             isMinifyEnabled = false
             isShrinkResources = false

@@ -31,23 +31,36 @@ jobs:
           android.newDsl=false
           android.builtInKotlin=false
           P
+      - name: signing key
+        run: |
+          printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/keystore.jks
+          cat > app/android/key.properties <<P
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyAlias=tarteeb
+          storeFile=../keystore.jks
+          P
       - name: deps
         working-directory: app
         run: flutter pub get
       - name: build
         working-directory: app
         run: flutter build apk --release --target-platform android-arm64
+      - name: verify signature
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs app/build/app/outputs/flutter-apk/app-release.apk
       - name: package
-        run: cp app/build/app/outputs/flutter-apk/app-release.apk tarteeb-1.0.0.apk
+        run: cp app/build/app/outputs/flutter-apk/app-release.apk tarteeb-1.0.1.apk
       - name: release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: لعبة الترتيب 1.0.0
-          body: نسخة أندرويد الأولى من لعبة الترتيب.
-          files: tarteeb-1.0.0.apk
+          tag_name: v1.0.1
+          name: لعبة الترتيب 1.0.1
+          body: نسخة موقّعة بمفتاح ثابت — التحديثات الجاية هتتسطّب فوقها.
+          files: tarteeb-1.0.1.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tarteeb-apk
-          path: tarteeb-1.0.0.apk
+          path: tarteeb-1.0.1.apk
           retention-days: 14

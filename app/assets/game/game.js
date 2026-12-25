@@ -493,7 +493,8 @@
       '<h2>خلصت المستوى ' + state.level + '!</h2>' +
       '<div class="stars">' + ART.star + ART.star + ART.star + '</div>' +
       '<p>مجموع نقطك: ' + state.score + '</p>' +
-      '<button class="btn ad" id="btnAd">شاهد إعلان واستمر</button>'
+      '<button class="btn ad" id="btnAd">شاهد إعلان واستمر</button>' +
+      '<p class="ad-disclaimer">مكان إعلان تجريبي — مفيش إعلان حقيقي ولا دخل منه.</p>'
     );
     document.getElementById('btnAd').addEventListener('click', function () {
       playAd(function () { startLevel(next, state.score); });
@@ -509,7 +510,8 @@
       '<div class="big-art">' + ART.sad + '</div>' +
       '<h2>الشريط اتملى!</h2>' +
       '<p>مفيش ٣ زي بعض في الشريط. شاهد إعلان وحاول تاني.</p>' +
-      '<button class="btn ad" id="btnAd">شاهد إعلان</button>'
+      '<button class="btn ad" id="btnAd">شاهد إعلان</button>' +
+      '<p class="ad-disclaimer">مكان إعلان تجريبي — مفيش إعلان حقيقي ولا دخل منه.</p>'
     );
     document.getElementById('btnAd').addEventListener('click', function () {
       playAd(function () { startLevel(state.level, state.score); });
@@ -521,7 +523,7 @@
       '<div class="adbox">' +
       '<div class="ad-label">إعلان</div>' +
       '<div class="ad-timer" id="adTimer">3</div>' +
-      '<div class="ad-note">مساحة إعلان — نسخة تجريبية</div>' +
+      '<div class="ad-note">مساحة إعلان تجريبية — مفيش إعلان حقيقي</div>' +
       '</div>' +
       '<button class="btn" id="btnNext" disabled style="opacity:.45">استنى شوية…</button>'
     );
